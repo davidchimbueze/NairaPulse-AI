@@ -187,7 +187,7 @@ class ForecastEngine:
         df['post_2023_deval'] = (df['date'] >= '2023-06-01').astype(int)
         df['post_2024_rebase'] = (df['date'] >= '2024-01-01').astype(int)
 
-        df = df.fillna(method='ffill').fillna(method='bfill').fillna(0)
+        df = df.ffill().bfill().fillna(0)
         return df
 
     def _get_base_predictions(self, X, category, target_col):
